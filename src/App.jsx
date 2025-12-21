@@ -10,10 +10,19 @@ import Resume from './components/Resume';
 import Projects from './components/Projects';
 import ResearchLab from './components/ResearchLab';
 import SonicPlayground from './components/SonicPlayground';
+import Snowfall from './components/Snowfall';
 
 function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [affectiveParams, setAffectiveParams] = useState(null);
+  const [snowfallEnabled, setSnowfallEnabled] = useState(() => {
+    // Check localStorage for saved preference
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('snowfallEnabled');
+      return saved !== null ? saved === 'true' : false;
+    }
+    return false;
+  });
   const scrollContainerRef = useRef(null);
 
   const sections = [
@@ -47,8 +56,11 @@ function App() {
     setAffectiveParams(params);
   };
 
+
   return (
     <div className="relative w-screen h-screen overflow-hidden">
+      <Snowfall enabled={snowfallEnabled} zIndex={1} />
+      <Snowfall enabled={snowfallEnabled} zIndex={40} />
       <FabricDrapes scrollProgress={scrollProgress} affectiveParams={affectiveParams} />
 
       <div 

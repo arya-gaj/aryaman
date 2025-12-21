@@ -14,7 +14,7 @@ const Landing = () => {
             <div className="inline-flex items-center gap-4 px-4 py-2 rounded-full bg-white/50 border border-black/10 backdrop-blur-sm">
               <div className="status-light"></div>
               <span className="text-sm md:text-base text-gray-600 tracking-wide" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-                Open to research opportunities
+                Open to new research opportunities
               </span>
             </div>
           </div>
